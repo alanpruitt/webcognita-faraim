@@ -24,6 +24,13 @@
     roleFilter = e.target.value;
     const pool = roleFilter === 'ALL' ? DRILL_BANK : DRILL_BANK.filter(q => q.role === roleFilter);
     $('drillScore').textContent = `Pool: ${pool.length} Qs (${roleFilter})`;
+    if (pool.length) {
+      const targetIdx = DRILL_BANK.indexOf(pool[0]);
+      if (targetIdx >= 0) {
+        $('drillNext').dataset.filterRole = roleFilter;
+        $('drillMeta').innerHTML = `<span class="badge">Filtered: ${roleFilter} (${pool.length} Qs)</span>`;
+      }
+    }
   };
 
   $('startTimedExamBtn').onclick = () => {
