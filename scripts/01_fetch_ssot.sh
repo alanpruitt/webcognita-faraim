@@ -6,17 +6,35 @@ RAW_ECFR="$HOME/webcognita-faraim/raw_ssot/ecfr"
 RAW_AIM="$HOME/webcognita-faraim/raw_ssot/aim"
 mkdir -p "$RAW_ECFR" "$RAW_AIM"
 
-# Lightweight 56-day FAA AIM cycle currency check
-AIM_IDX="$RAW_AIM/index.html"
-if [ -f "$AIM_IDX" ]; then
-  AGE_DAYS=$(( ( $(date +%s) - $(stat -c %Y "$AIM_IDX") ) / 86400 ))
-  if [ "$AGE_DAYS" -ge 56 ]; then
-    echo "WARNING: Local AIM snapshot is ${AGE_DAYS} days old (>= 56-day FAA AIM cycle). Refreshing SSoT..."
+
+# Offline SSoT snapshot age audit (--check-only)
+check_ssot_age() {
+  local NOW=$(date +%s)
+  echo "=== Webcognita FAR/AIM SSoT Currency Audit (Offline) ==="
+  local ECFR_COUNT=$(ls -1 "$RAW_ECFR"/*.xml 2>/dev/null | wc -l)
+  if [ "$ECFR_COUNT" -gt 0 ]; then
+    local NEWEST_ECFR=$(ls -1t "$RAW_ECFR"/*.xml | head -n 1)
+    local ECFR_DAYS=$(( ( NOW - $(stat -c %Y "$NEWEST_ECFR") ) / 86400 ))
+    echo "  [14/49 CFR eCFR] ${ECFR_COUNT} XML files cached | Latest snapshot: ${ECFR_DAYS} days old ($(date -r "$NEWEST_ECFR" -u +%Y-%m-%d))"
   else
-    echo "INFO: Local AIM snapshot is ${AGE_DAYS} days old (< 56-day FAA AIM cycle)."
+    echo "  [14/49 CFR eCFR] MISSING — no cached XML files in $RAW_ECFR"
   fi
+  local AIM_IDX="$RAW_AIM/index.html"
+  if [ -f "$AIM_IDX" ]; then
+    local AIM_DAYS=$(( ( NOW - $(stat -c %Y "$AIM_IDX") ) / 86400 ))
+    local AIM_STAT=$([ "$AIM_DAYS" -ge 56 ] && echo "STALE (>= 56-day cycle)" || echo "CURRENT (< 56-day cycle)")
+    echo "  [FAA AIM 56-Day] ${AIM_DAYS} days old ($(date -r "$AIM_IDX" -u +%Y-%m-%d)) — ${AIM_STAT}"
+  else
+    echo "  [FAA AIM 56-Day] MISSING — no cached index.html in $RAW_AIM"
+  fi
+}
+
+if [ "${1:-}" = "--check-only" ]; then
+  check_ssot_age
+  exit 0
 fi
 
+check_ssot_age
 echo "=== [0/3] Resolving latest published eCFR snapshot dates ==="
 DATES=$(python3 - << 'PY'
 import json, urllib.request
