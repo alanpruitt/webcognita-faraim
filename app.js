@@ -73,3 +73,20 @@ $('auditBtn').onclick = async () => {
     out.textContent = 'Connection error to http://localhost:11434.';
   }
 };
+
+document.addEventListener('click', e => {
+  const rb = e.target.closest('.role-btn');
+  if (rb) {
+    document.querySelectorAll('.role-btn').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+    rb.classList.add('active'); rb.setAttribute('aria-pressed', 'true');
+    activeRole = rb.dataset.role;
+    runSearch();
+  }
+  const tb = e.target.closest('.type-btn');
+  if (tb) {
+    document.querySelectorAll('.type-btn').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+    tb.classList.add('active'); tb.setAttribute('aria-pressed', 'true');
+    activeType = tb.dataset.type;
+    runSearch();
+  }
+});
