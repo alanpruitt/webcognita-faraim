@@ -23,6 +23,7 @@
   $('drillRoleFilter').onchange = e => {
     roleFilter = e.target.value;
     const pool = roleFilter === 'ALL' ? DRILL_BANK : DRILL_BANK.filter(q => q.role === roleFilter);
+    if (window.renderDrillDeck) window.renderDrillDeck(roleFilter);
     $('drillScore').textContent = `Pool: ${pool.length} Qs (${roleFilter})`;
     if (pool.length) {
       const targetIdx = DRILL_BANK.indexOf(pool[0]);

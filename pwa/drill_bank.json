@@ -332,5 +332,84 @@
     ],
     "ans": 1,
     "prs": "Pattern: ...\nRule: ...\nSolve: ..."
+  },
+  {
+    "role": "CTO",
+    "cite": "FAA CTO Study Guide — p.145 (When a NOTAM has been issued under paragraph (a)(2) of this section, n)",
+    "query": "FAA CTO Study Guide",
+    "stem": "What conditions allow for aircraft operations within a designated area when a NOTAM is issued under paragraph (a)(2) of this section?",
+    "choices": [
+      "A. The aircraft is operating under the ATC approved IFR flight plan.",
+      "B. The aircraft is carrying law enforcement officials or is directly to or from an airport within the area.",
+      "C. The aircraft is participating in hazard relief activities under the direction of the official in charge of on-scene emergency response activities."
+    ],
+    "ans": 1,
+    "prs": "Pattern: ...  Rule: ...  Solve: ..."
+  },
+  {
+    "role": "CTO",
+    "cite": "FAA CTO Study Guide — p.38 (PART 1)",
+    "query": "FAA CTO Study Guide",
+    "stem": "What is the appropriate VFR altitude for direction of flight rules does NOT apply until the aircraft is above ________ feet AGL?",
+    "choices": [
+      "A. Class A",
+      "B. Class B",
+      "C. Class C"
+    ],
+    "ans": 1,
+    "prs": "Pattern: Identify the appropriate VFR altitude for direction of flight rules. \nRule: The excerpt asks for the VFR altitude before the direction of flight rules apply. \nSolve: The answer is given in the excerpt, "
+  },
+  {
+    "role": "CTO",
+    "cite": "FAA CTO Study Guide — p.141 (Each pilot operating an airplane approaching to land on a runway serve)",
+    "query": "FAA CTO Study Guide",
+    "stem": "What are the circumstances under which a pilot can deviate from the glide path?",
+    "choices": [
+      "A. Only when conducting a circling approach under Part 97 of this chapter.",
+      "B. Only when the pilot experiences a significant deviation from the glide path.",
+      "C. When performing maneuvers to remain on the glide path for safe landing."
+    ],
+    "ans": 1,
+    "prs": "Pattern: ...",
+    "Rule": "Paragraph 4 explicitly states that pilots can maneuver above or below the glide path if it is for the purpose of remaining on the glide path."
+  },
+  {
+    "role": "CTO",
+    "cite": "14 CFR § 65.16 Change of name: Replacement of lost or destroyed certificate.",
+    "query": "14 CFR § 65.16 Change of name: Replacement of lost or destroyed certificate.",
+    "stem": "Replacement of lost or destroyed certificate application",
+    "choices": [
+      "A. A marriage license, court order, or other document verifying a change of name is required.",
+      "B. An application for replacement must include the applicant's current certificate and a check or money order payable to the Federal Aviation Administration.",
+      "C. A person whose certificate has been lost can obtain a document conveying their identity information from the FAA."
+    ],
+    "ans": 1,
+    "prs": "Pattern: Apply for lost/destroyed certificate, requirements listed in the excerpt"
+  },
+  {
+    "role": "CTO",
+    "cite": "FAA CTO Study Guide — p.41 (PART 1)",
+    "query": "FAA CTO Study Guide",
+    "stem": "Separation distance",
+    "choices": [
+      "A. 1 mile",
+      "B. 5 miles",
+      "C. 10 miles"
+    ],
+    "ans": 1,
+    "prs": "Pattern: Read the excerpt, identify the question's specific requirements. Rule: The answer is found in a question stem. Solve: Answer options in the stem should be in the same order as the question asked. "
+  },
+  {
+    "role": "CTO",
+    "cite": "FAA CTO Study Guide — p.53 (PART 2)",
+    "query": "FAA CTO Study Guide",
+    "stem": "anticollision lights",
+    "choices": [
+      "A. They must turn them off. ",
+      "B. They must maintain the lights. ",
+      "C. They must notify ATC. "
+    ],
+    "ans": 1,
+    "prs": "Pattern: ...anticollision lights"
   }
 ]
