@@ -6,6 +6,17 @@ RAW_ECFR="$HOME/webcognita-faraim/raw_ssot/ecfr"
 RAW_AIM="$HOME/webcognita-faraim/raw_ssot/aim"
 mkdir -p "$RAW_ECFR" "$RAW_AIM"
 
+# Lightweight 56-day FAA AIM cycle currency check
+AIM_IDX="$RAW_AIM/index.html"
+if [ -f "$AIM_IDX" ]; then
+  AGE_DAYS=$(( ( $(date +%s) - $(stat -c %Y "$AIM_IDX") ) / 86400 ))
+  if [ "$AGE_DAYS" -ge 56 ]; then
+    echo "WARNING: Local AIM snapshot is ${AGE_DAYS} days old (>= 56-day FAA AIM cycle). Refreshing SSoT..."
+  else
+    echo "INFO: Local AIM snapshot is ${AGE_DAYS} days old (< 56-day FAA AIM cycle)."
+  fi
+fi
+
 echo "=== [0/3] Resolving latest published eCFR snapshot dates ==="
 DATES=$(python3 - << 'PY'
 import json, urllib.request
@@ -60,3 +71,5 @@ PY
 
 echo "=== Pre-flight SSoT staging complete ==="
 du -sh "$RAW_ECFR" "$RAW_AIM"
+
+date -u +"%Y-%m-%dT%H:%M:%SZ" > "$RAW_AIM/.last_aim_sync_utc"
