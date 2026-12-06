@@ -35,25 +35,25 @@
       <strong>Webcognita FAR/AIM + sUAS Intelligent Delivery Engine</strong><br/>
       <small style="color:var(--muted);">iiRDS Multi-Faceted Regulatory SSoT | BM25 Hybrid Edge Build</small>
     </div>
-    <button id="nightToggle" type="button" aria-pressed="false" aria-pressed="false">Night Cockpit Mode</button>
+    <button id="nightToggle" type="button" aria-pressed="false">Night Cockpit Mode</button>
   </header>
   <main id="main-content" tabindex="-1">
     <section class="card">
       <div class="controls" style="margin-bottom:0.55rem;">
         <strong>iiRDS Role:</strong>
-        <button class="role-btn active" data-role="ALL" aria-pressed="true" aria-pressed="true">All</button>
-        <button class="role-btn" aria-pressed="false" aria-pressed="false" data-role="PAR">Private (PAR)</button>
-        <button class="role-btn" aria-pressed="false" aria-pressed="false" data-role="IRA">Instrument (IRA)</button>
-        <button class="role-btn" aria-pressed="false" aria-pressed="false" data-role="CAX">Commercial (CAX)</button>
-        <button class="role-btn" aria-pressed="false" aria-pressed="false" data-role="UAG">Drone / Part 107 (UAG)</button>
-        <button class="role-btn" aria-pressed="false" aria-pressed="false" data-role="CTO">Bonus: CTO</button>
+        <button class="role-btn active" data-role="ALL" aria-pressed="true">All</button>
+        <button class="role-btn" aria-pressed="false" data-role="PAR">Private (PAR)</button>
+        <button class="role-btn" aria-pressed="false" data-role="IRA">Instrument (IRA)</button>
+        <button class="role-btn" aria-pressed="false" data-role="CAX">Commercial (CAX)</button>
+        <button class="role-btn" aria-pressed="false" data-role="UAG">Drone / Part 107 (UAG)</button>
+        <button class="role-btn" aria-pressed="false" data-role="CTO">Bonus: CTO</button>
       </div>
       <div class="controls" style="margin-bottom:0.65rem;">
         <strong>iiRDS Info Type:</strong>
-        <button class="type-btn active" data-type="ALL" aria-pressed="true" aria-pressed="true">All Types</button>
-        <button class="type-btn" aria-pressed="false" aria-pressed="false" data-type="RegulatoryMandate">14/49 CFR Mandate</button>
-        <button class="type-btn" aria-pressed="false" aria-pressed="false" data-type="AdvisoryProcedure">FAA AIM Guidance</button>
-        <button class="type-btn" aria-pressed="false" aria-pressed="false" data-type="ATCQualificationGuide">CTO Study Guide</button>
+        <button class="type-btn active" data-type="ALL" aria-pressed="true">All Types</button>
+        <button class="type-btn" aria-pressed="false" data-type="RegulatoryMandate">14/49 CFR Mandate</button>
+        <button class="type-btn" aria-pressed="false" data-type="AdvisoryProcedure">FAA AIM Guidance</button>
+        <button class="type-btn" aria-pressed="false" data-type="ATCQualificationGuide">CTO Study Guide</button>
       </div>
       <input id="searchInput" type="search" aria-label="Search CFR, AIM, and CTO regulations" aria-label="Search CFR, AIM, and CTO regulations" style="width:100%;" placeholder="BM25 Search: 91.155, 107.29, special VFR, anti-collision light, Class Bravo..." />
       <div id="statusBar" role="status" aria-live="polite" role="status" aria-live="polite" style="margin-top:0.45rem; font-size:0.82rem; color:var(--muted);">Loading local SSoT...</div>
@@ -85,6 +85,7 @@
     </div>
   </footer>
   <script src="./app.js"></script>
+  <script src="./domain_nav.js"></script>
   <script src="./tabs.js"></script>
   <script src="./quiz.js"></script>
   <script src="./quiz_exam_mode.js"></script>
