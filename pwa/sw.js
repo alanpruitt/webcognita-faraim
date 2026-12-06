@@ -1,1 +1,5 @@
-const CACHE_NAME="webcognita-faraim-v7";const ASSETS=["./","./index.html","./app.js","./quiz.js","./manifest.webmanifest","./faraim_corpus.json"];self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(ASSETS))));self.addEventListener("fetch",e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));
+const CACHE_NAME = 'webcognita-faraim-v8';
+const ASSETS = ['./', './index.html', './app.js', './quiz.js', './iirds_inspector.js', './manifest.webmanifest', './faraim_corpus.json'];
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS))); });
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
