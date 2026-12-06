@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Webcognita LLC — Hierarchical FAR/AIM + Drone Parser & iiRDS Package Compiler
+Webcognita LLC — Hierarchical FAR/AIM + sUAS + CTO Parser & iiRDS 1.3 Compiler
 Outputs:
-  1. ~/webcognita-faraim/pwa/faraim_corpus.json
-  2. ~/webcognita-faraim/build/webcognita_faraim_v1.iirds
+1. ~/webcognita-faraim/pwa/faraim_corpus.json
+2. ~/webcognita-faraim/build/webcognita_faraim_v1.iirds (+ .sha256)
 """
-import os, re, json, zipfile, datetime
+import os, re, json, zipfile, hashlib, datetime
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from xml.sax.saxutils import escape
@@ -15,6 +15,7 @@ RAW_ECFR = os.path.join(BASE_DIR, "raw_ssot", "ecfr")
 RAW_AIM = os.path.join(BASE_DIR, "raw_ssot", "aim")
 PWA_OUT = os.path.join(BASE_DIR, "pwa", "faraim_corpus.json")
 IIRDS_OUT = os.path.join(BASE_DIR, "build", "webcognita_faraim_v1.iirds")
+IIRDS_SPEC_VERSION = "1.3"
 
 PART_ROLES = {
     "1": ["PAR", "IRA", "CAX", "UAG"],
@@ -65,19 +66,12 @@ def parse_ecfr_files():
         part_match = re.search(r"part_(\d+)", fname)
         part_num = part_match.group(1) if part_match else "0"
         roles = PART_ROLES.get(part_num, ["PAR"])
-
         tree = ET.parse(fpath)
-        root = tree.getroot()
-        for div8 in root.findall(".//DIV8"):
+        for div8 in tree.getroot().findall(".//DIV8"):
             sec_num = div8.attrib.get("N", "").strip()
             head_el = div8.find("HEAD")
             heading = clean_xml_text(head_el) if head_el is not None else f"§ {sec_num}"
-            paragraphs = []
-            for child in div8:
-                if child.tag != "HEAD":
-                    txt = clean_xml_text(child)
-                    if txt:
-                        paragraphs.append(txt)
+            paragraphs = [clean_xml_text(c) for c in div8 if c.tag != "HEAD" and clean_xml_text(c)]
             body = "\n\n".join(paragraphs)
             if not body:
                 continue
@@ -99,23 +93,20 @@ def parse_aim_files():
     for fname in sorted(os.listdir(RAW_AIM)):
         if not fname.startswith("chap") or not fname.endswith(".html"):
             continue
-        fpath = os.path.join(RAW_AIM, fname)
-        with open(fpath, "r", encoding="utf-8", errors="ignore") as f:
+        with open(os.path.join(RAW_AIM, fname), "r", encoding="utf-8", errors="ignore") as f:
             html = f.read()
         parser = TextExtractor()
         parser.feed(html)
-        text = parser.get_text()
-        lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+        lines = [ln.strip() for ln in parser.get_text().splitlines() if ln.strip()]
         if len(lines) < 3:
             continue
-        heading = lines[0][:140]
         roles = ["UAG", "PAR", "IRA", "CAX"] if "chap11" in fname else ["PAR", "IRA", "CAX", "UAG"]
         uid = f"aim-{fname.replace('.html', '')}"
         records.append({
             "id": uid,
             "source": "FAA AIM",
             "citation": f"FAA AIM ({fname.replace('.html', '')})",
-            "title": heading,
+            "title": lines[0][:140],
             "part": "AIM",
             "roles": roles,
             "info_type": "AdvisoryProcedure",
@@ -124,24 +115,39 @@ def parse_aim_files():
     return records
 
 def build_iirds_zip(records):
+    os.makedirs(os.path.dirname(IIRDS_OUT), exist_ok=True)
     now_iso = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     rdf_lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"',
         '         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"',
+        '         xmlns:skos="http://www.w3.org/2004/02/skos/core#"',
         '         xmlns:iirds="http://iirds.tekom.de/iirds#"',
         '         xmlns:wc="https://webcognita.com/ns/aviation-iirds#">',
-        '  <iirds:Package rdf:about="urn:webcognita:faraim:v1">',
-        '    <iirds:title>Webcognita FAR/AIM + sUAS Intelligent Information Package</iirds:title>',
+        '  <iirds:Package rdf:about="urn:webcognita:faraim:v1.3">',
+        '    <iirds:title>Webcognita FAR/AIM + sUAS + CTO Intelligent Information Package</iirds:title>',
+        f'    <iirds:iiRDSVersion>{IIRDS_SPEC_VERSION}</iirds:iiRDSVersion>',
         f'    <iirds:dateOfCreation>{now_iso}</iirds:dateOfCreation>',
-        '    <wc:publisher>Webcognita LLC</wc:publisher>',
+        '    <wc:publisher>Webcognita LLC (UEI: EZ34U9KNJA17 | CAGE: 4ZCN6)</wc:publisher>',
         '  </iirds:Package>'
     ]
+    jsonld_graph = [{
+        "@id": "urn:webcognita:faraim:v1.3",
+        "@type": "iirds:Package",
+        "iirds:title": "Webcognita FAR/AIM + sUAS + CTO Intelligent Information Package",
+        "iirds:iiRDSVersion": IIRDS_SPEC_VERSION,
+        "iirds:dateOfCreation": now_iso,
+        "wc:publisher": "Webcognita LLC"
+    }]
+    checksums = {}
 
     with zipfile.ZipFile(IIRDS_OUT, "w", zipfile.ZIP_DEFLATED) as zf:
+        # Mandatory iiRDS rule #1: uncompressed 'mimetype' as first ZIP entry
+        zf.writestr("mimetype", b"application/iirds+zip", compress_type=zipfile.ZIP_STORED)
+
         for rec in records:
             rel_path = f"content/{rec['id']}.xhtml"
-            xhtml = (
+            xhtml_bytes = (
                 '<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<!DOCTYPE html>\n'
                 '<html xmlns="http://www.w3.org/1999/xhtml">\n'
@@ -151,41 +157,91 @@ def build_iirds_zip(records):
                 f'  <p><strong>Roles:</strong> {escape(", ".join(rec["roles"]))}</p>\n'
                 f'  <div>{escape(rec["text"]).replace(chr(10)+chr(10), "</p><p>")}</div>\n'
                 '</body>\n</html>'
-            )
-            zf.writestr(rel_path, xhtml.encode("utf-8"))
+            ).encode("utf-8")
+            zf.writestr(rel_path, xhtml_bytes)
+            checksums[rel_path] = hashlib.sha256(xhtml_bytes).hexdigest()
 
+            topic_iri = f"urn:webcognita:topic:{rec['id']}"
             role_tags = "\n".join(
                 f'    <wc:applicableCertificateRole rdf:resource="https://webcognita.com/ns/aviation-iirds#Role_{r}"/>'
                 for r in rec["roles"]
             )
             rdf_lines.extend([
-                f'  <iirds:Topic rdf:about="urn:webcognita:topic:{escape(rec["id"])}">',
+                f'  <iirds:Topic rdf:about="{escape(topic_iri)}">',
                 f'    <iirds:title>{escape(rec["citation"])}</iirds:title>',
+                f'    <skos:prefLabel xml:lang="en">{escape(rec["citation"])}</skos:prefLabel>',
                 f'    <iirds:has-source>{escape(rel_path)}</iirds:has-source>',
                 f'    <wc:regulatorySource>{escape(rec["source"])}</wc:regulatorySource>',
                 f'    <wc:informationType>{escape(rec["info_type"])}</wc:informationType>',
                 role_tags,
                 '  </iirds:Topic>'
             ])
+            jsonld_graph.append({
+                "@id": topic_iri,
+                "@type": "iirds:Topic",
+                "iirds:title": rec["citation"],
+                "skos:prefLabel": {"@value": rec["citation"], "@language": "en"},
+                "iirds:has-source": rel_path,
+                "wc:regulatorySource": rec["source"],
+                "wc:informationType": rec["info_type"],
+                "wc:applicableCertificateRole": [f"wc:Role_{r}" for r in rec["roles"]]
+            })
 
         rdf_lines.append('</rdf:RDF>')
-        zf.writestr("META-INF/metadata.rdf", "\n".join(rdf_lines).encode("utf-8"))
+        rdf_bytes = "\n".join(rdf_lines).encode("utf-8")
+        zf.writestr("META-INF/metadata.rdf", rdf_bytes)
+        checksums["META-INF/metadata.rdf"] = hashlib.sha256(rdf_bytes).hexdigest()
+
+        jld_bytes = json.dumps({
+            "@context": {
+                "iirds": "http://iirds.tekom.de/iirds#",
+                "skos": "http://www.w3.org/2004/02/skos/core#",
+                "wc": "https://webcognita.com/ns/aviation-iirds#"
+            },
+            "@graph": jsonld_graph
+        }, indent=2, ensure_ascii=False).encode("utf-8")
+        zf.writestr("META-INF/metadata.jsonld", jld_bytes)
+        checksums["META-INF/metadata.jsonld"] = hashlib.sha256(jld_bytes).hexdigest()
+
+        handover_bytes = json.dumps({
+            "standard": "iiRDS/H 1.3 Handover Manifest",
+            "generated_utc": now_iso,
+            "package_iri": "urn:webcognita:faraim:v1.3",
+            "files": checksums
+        }, indent=2).encode("utf-8")
+        zf.writestr("META-INF/handover-sha256.json", handover_bytes)
+
+    pkg_sha = hashlib.sha256(open(IIRDS_OUT, "rb").read()).hexdigest()
+    open(IIRDS_OUT + ".sha256", "w", encoding="utf-8").write(f"{pkg_sha}  {os.path.basename(IIRDS_OUT)}\n")
 
 if __name__ == "__main__":
+    existing = {}
+    if os.path.exists(PWA_OUT):
+        try:
+            for r in json.load(open(PWA_OUT, encoding="utf-8")).get("records", []):
+                existing[r["id"]] = r
+        except Exception:
+            pass
     cfr_recs = parse_ecfr_files()
     aim_recs = parse_aim_files()
-    all_recs = cfr_recs + aim_recs
+    merged = {r["id"]: r for r in (cfr_recs + aim_recs)}
+    # Preserve CTO Study Guide & ACS enriched records already compiled into faraim_corpus.json
+    for k, v in existing.items():
+        if k not in merged:
+            merged[k] = v
+        elif "acs_task" in v:
+            merged[k]["acs_task"] = v["acs_task"]
+    all_recs = list(merged.values())
 
     with open(PWA_OUT, "w", encoding="utf-8") as f:
         json.dump({
             "brand": "Webcognita LLC",
-            "version": "1.0.0",
+            "iirds_version": IIRDS_SPEC_VERSION,
+            "version": "1.3.0",
             "generated_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             "count": len(all_recs),
             "records": all_recs
         }, f, ensure_ascii=False)
 
     build_iirds_zip(all_recs)
-    print(f"Built {len(cfr_recs)} CFR sections + {len(aim_recs)} AIM topics = {len(all_recs)} total units.")
-    print(f"  -> PWA JSON:      {PWA_OUT}")
-    print(f"  -> iiRDS Archive: {IIRDS_OUT}")
+    print(f"Built iiRDS {IIRDS_SPEC_VERSION} package with {len(all_recs)} total units -> {IIRDS_OUT}")

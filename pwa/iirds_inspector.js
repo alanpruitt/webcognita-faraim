@@ -5,7 +5,7 @@
   sec.innerHTML = `
     <div class="row">
       <div>
-        <h2 style="margin:0; font-size:1rem;">iiRDS Package &amp; RDF Taxonomy Inspector (v1.0 Standard)</h2>
+        <h2 style="margin:0; font-size:1rem;">iiRDS Package &amp; RDF Taxonomy Inspector (v1.3 Standard + JSON-LD / SKOS)</h2>
         <small style="color:var(--muted);">Artifact: build/webcognita_faraim_v1.iirds | Namespace: https://webcognita.com/ns/aviation-iirds#</small>
       </div>
       <button id="toggleIirdsBtn" type="button">Inspect iiRDS Graph</button>
@@ -33,7 +33,7 @@
 
     const sample = topMatches[0] || corpus[0];
     $('iirdsRdfPreview').textContent = `<!-- Live META-INF/metadata.rdf Serialization Preview -->
-<iirds:Package rdf:about="urn:webcognita:faraim:v1">
+<iirds:Package rdf:about="urn:webcognita:faraim:v1.3">
   <iirds:title>Webcognita FAR/AIM + sUAS + CTO Intelligent Delivery Package</iirds:title>
   <iirds:has-format>application/iirds+zip</iirds:has-format>
   <wc:totalTopicNodes>${corpus.length}</wc:totalTopicNodes>
