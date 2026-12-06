@@ -21,6 +21,7 @@ PART_ROLES = {
     "43": ["PAR", "CAX"],
     "48": ["UAG"],
     "61": ["PAR", "IRA", "CAX"],
+    "65": ["CTO", "CAX"],
     "68": ["PAR"],
     "71": ["PAR", "IRA", "CAX", "UAG"],
     "73": ["PAR", "IRA", "CAX", "UAG"],

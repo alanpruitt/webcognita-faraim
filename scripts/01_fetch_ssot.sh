@@ -17,7 +17,7 @@ PY
 DATE_14=$(echo "$DATES" | awk '{print $1}')
 DATE_49=$(echo "$DATES" | awk '{print $2}')
 
-PARTS_14=(1 43 48 61 68 71 73 89 91 97 107)
+PARTS_14=(1 43 48 61 65 68 71 73 89 91 97 107)
 
 echo "=== [1/3] Fetching eCFR Title 14 Parts (Snapshot: ${DATE_14}) ==="
 for PART in "${PARTS_14[@]}"; do
