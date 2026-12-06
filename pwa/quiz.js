@@ -84,3 +84,11 @@ const DRILL_BANK = [
   $('drillNext').onclick = () => { idx++; renderQ(); };
   renderQ();
 })();
+
+fetch('./drill_bank.json').then(r => r.ok ? r.json() : []).then(extra => {
+  if (Array.isArray(extra) && extra.length) {
+    DRILL_BANK.push(...extra);
+    const badge = document.getElementById('drillScore');
+    if (badge) badge.textContent = `Score: 0 / 0 (${DRILL_BANK.length} Qs)`;
+  }
+}).catch(() => {});
