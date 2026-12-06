@@ -74,9 +74,7 @@ $('auditBtn').onclick = async () => {
     });
     const data = await res.json();
     out.textContent = data.response || 'No response returned.';
-  } catch (e) { $("auditOutput").textContent = "LIVE DEMO MODE (Cloud Browser): Instant SSoT search, iiRDS role filtering, Pattern / Rule / Solve drills, and field audit checklists are 100% active right here in your browser.
-
-AIR-GAPPED AI AUDITOR: Live generative auditing runs offline via local Ollama (Gemma) on Webcognita edge hardware (localhost:11434) with zero cloud telemetry, zero API fees, and strict SSoT-only grounding. Contact Webcognita LLC (webcognita.com) to schedule a live air-gapped edge demonstration."; }
+  } catch (e) { $("auditOutput").textContent = "LIVE DEMO MODE (Cloud Browser): Instant SSoT search, iiRDS role filtering, Pattern / Rule / Solve drills, and field audit checklists are 100% active right here in your browser.\n\nAIR-GAPPED AI AUDITOR: Live generative auditing runs offline via local Ollama (Gemma) on Webcognita edge hardware (localhost:11434) with zero cloud telemetry, zero API fees, and strict SSoT-only grounding. Contact Webcognita LLC (webcognita.com) to schedule a live air-gapped edge demonstration."; }
 };
 
 document.addEventListener('click', e => {
