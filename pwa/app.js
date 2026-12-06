@@ -48,6 +48,7 @@ function runSearch() {
       <div class="controls" style="margin-bottom:0.4rem;">
         <span class="badge">${rec.source}</span><span class="badge">${rec.info_type}</span>
         ${(rec.roles || []).map(r => `<span class="badge">Role: ${r}</span>`).join('')}
+        ${rec.acs_task ? `<span class="badge">ACS: ${rec.acs_task}</span>` : ''}
         ${qTerms.length ? `<span class="badge">BM25: ${score.toFixed(2)}</span>` : ''}
       </div>
       <h3 style="margin:0.2rem 0; font-size:1rem;">${rec.citation}</h3>
