@@ -1,4 +1,4 @@
-const CACHE_NAME = 'webcognita-faraim-v15';
+const CACHE_NAME = 'webcognita-faraim-v16';
 const ASSETS = ['./', './index.html', './app.js', './domain_nav.js','./tabs.js', './quiz.js', './quiz_exam_mode.js', './iirds_inspector.js', './manifest.webmanifest', './faraim_corpus.json', './drill_bank.json'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim())));
