@@ -42,7 +42,7 @@
 <iirds:Topic rdf:about="urn:webcognita:topic:${sample.id}">
   <iirds:title>${sample.citation}</iirds:title>
   <iirds:has-source>content/${sample.id}.xhtml</iirds:has-source>
-  <wc:informationType>${sample.info_type}</wc:informationType>
+  <wc:informationType>${sample.info_type}</wc:informationType>${sample.acs_task ? `\n  <wc:acsTask>${sample.acs_task}</wc:acsTask>` : ''}
 ${(sample.roles || []).map(r => `  <wc:applicableCertificateRole rdf:resource="https://webcognita.com/ns/aviation-iirds#Role_${r}"/>`).join('\n')}
 </iirds:Topic>`;
   };
