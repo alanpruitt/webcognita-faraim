@@ -1,0 +1,4 @@
+raw_ssot/
+build/iirds_stage/
+__pycache__/
+*.pyc

@@ -1,0 +1,9 @@
+{
+  "name": "Webcognita FAR/AIM + sUAS EFB",
+  "short_name": "Webcognita FAR/AIM",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "description": "Offline-first regulatory lookup and FAA exam prep engineered by Webcognita LLC."
+}
