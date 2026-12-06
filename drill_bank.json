@@ -1,0 +1,336 @@
+[
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 91.103 Preflight action.",
+    "query": "14 CFR § 91.103 Preflight action.",
+    "stem": "According to 14 CFR § 91.103, pilots must become familiar with the following information before starting a flight. Which of the following is **not** a required piece of information for a flight under IFR or a flight not in the vicinity of an airport?",
+    "choices": [
+      "A. Weather reports and forecasts",
+      "B. Runway lengths at airports of intended use",
+      "C.  The aircraft's manufacturer's recommended takeoff distance"
+    ],
+    "ans": 0,
+    "prs": "Pattern:  The excerpt provides specific requirements for pilots, including information like weather reports and runway lengths.  Identify the information that is **not** explicitly mentioned in the excerpt as necessary for pilots. <br> Rule:  The excerpt directly states the required information before a flight.  <br> Solve:  Based on the provided excerpt, the correct answer is (C) The aircraft's manufacturer's recommended takeoff distance."
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 61.305 What are the age and language requirements for a sport pilot certificate?",
+    "query": "14 CFR § 61.305 What are the age and language requirements for a sport pilot certificate?",
+    "stem": "What are the age and language requirements for a sport pilot certificate?",
+    "choices": [
+      "A. You must be at least 17 years old and be able to read, speak, write, and understand English.",
+      "B. You must be at least 16 years old and be able to read, speak, write, and understand English.",
+      "C. You must be at least 18 years old and be able to read, speak, write, and understand English."
+    ],
+    "ans": 1,
+    "prs": "Pattern: 14 CFR § 61.305, \nRule:  Determine the age and language requirements for a sport pilot certificate from the provided excerpt.\nSolve:  The excerpt states you must be at least 17 years old (or 16 if operating a glider or balloon). You must also be able to read, speak, write and understand English. If you have medical reasons that prevent you from understanding English, the FAA may place limitations on your certificate."
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 91.205 Powered civil aircraft with standard U.S. airworthiness certificates: Instrument and equipment requirements.",
+    "query": "14 CFR § 91.205 Powered civil aircraft with standard U.S. airworthiness certificates: Instrument and equipment requirements.",
+    "stem": "Which instruments and equipment are required for VFR flight during the day under 14 CFR § 91.205 (b)?",
+    "choices": [
+      "A. Airspeed indicator, altimeter, magnetic direction indicator, tachometer for each engine, oil pressure gauge for each engine, temperature gauge for each liquid-cooled engine, oil temperature gauge for each air-cooled engine, manifold pressure gauge for each altitude engine, fuel gauge indicating the quantity of fuel in each tank",
+      "B.  Airspeed indicator, altimeter, magnetic direction indicator, tachometer for each engine",
+      "C.  Airspeed indicator, altimeter, and tachometer for each engine"
+    ],
+    "ans": 1,
+    "prs": "Pattern: ... Identify the required instruments for VFR day flight operation based on 14 CFR § 91.205 (b). \n\nRule: Read the text and identify the required instruments for VFR flight during the day based on 14 CFR § 91.205. \n\nSolve: From the excerpt, the required instruments for VFR day flight operation are listed in the description of (b) and include: Airspeed indicator, altimeter, magnetic direction indicator, tachometer for each engine, oil pressure gauge for each engine, temperature gauge for each liquid-cooled engine, oil temperature gauge for each air-cooled engine, manifold pressure gauge for each altitude engine, fuel gauge indicating the quantity of fuel in each tank, and landing gear position indicator if the aircraft has a retractable landing gear. "
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 61.331 How do I obtain privileges to operate an aircraft with retractable landing gear or an airplane with a manual controllable pitch propeller?",
+    "query": "14 CFR § 61.331 How do I obtain privileges to operate an aircraft with retractable landing gear or an airplane with a manual controllable pitch propeller?",
+    "stem": "A pilot with a sport pilot certificate is seeking to operate an aircraft with retractable landing gear.  Which of the following training and endorsement procedures is required?",
+    "choices": [
+      "A.  Receive training and a flight endorsement from a certified flight instructor.",
+      "B.  Log 10 hours of flight time in an aircraft with retractable landing gear.",
+      "C.  Satisfy the training and endorsement requirements specified in § 61.31(e)."
+    ],
+    "ans": 1,
+    "prs": "Pattern: ... 14 CFR § 61.331(a) specifies the required training and endorsements to operate an aircraft with retractable landing gear. \nRule:  Examine the excerpt for the necessary training and endorsement requirements for operating an aircraft with retractable landing gear. \nSolve:  Paragraph (a) of the excerpt outlines the training and endorsement requirements. A pilot must either satisfy the training and endorsement requirements specified in § 61.31(e) or receive and log ground and flight training from an authorized instructor in an aircraft that has retractable landing gear and receive an endorsement from the instructor certifying that they are proficient to operate the aircraft.  Therefore, the correct answer is (C). "
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 61.301 What is the purpose of this subpart and to whom does it apply?",
+    "query": "14 CFR § 61.301 What is the purpose of this subpart and to whom does it apply?",
+    "stem": "According to 14 CFR § 61.301, what is the primary purpose of the section?",
+    "choices": [
+      "A. To establish the qualifications for a commercial pilot license.",
+      "B. To outline the requirements for obtaining a sport pilot certificate.",
+      "C. To detail the specific procedures for flight training."
+    ],
+    "ans": 1,
+    "prs": "Pattern: The provided excerpt outlines the requirements for a sport pilot certificate in 14 CFR § 61.301.  \n\nRule: The excerpt explains the purpose of the section, which is to detail requirements for obtaining a sport pilot certificate. \n\nSolve: The correct answer is **B. To outline the requirements for obtaining a sport pilot certificate.**"
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 91.1039 IFR takeoff, approach and landing minimums.",
+    "query": "14 CFR § 91.1039 IFR takeoff, approach and landing minimums.",
+    "stem": "What is the minimum weather reporting facility requirement for an IFR approach procedure to an airport under 14 CFR § 91.1039(a)?",
+    "choices": [
+      "A.  A weather reporting facility operated by the U.S. National Weather Service or an approved source.",
+      "B.  A weather reporting facility with a source approved by the U.S. National Weather Service or a source approved by the Administrator.",
+      "C.  A weather reporting facility with a source approved by the U.S. National Weather Service or an approved source, and a source approved by the Administrator."
+    ],
+    "ans": 1,
+    "prs": "Pattern: ... (14 CFR § 91.1039(a)) ... Rule: ... for an IFR approach procedure to an airport under 14 CFR § 91.1039(a), what is the minimum weather reporting facility requirement?",
+    "Solve": "The minimum weather reporting facility requirement for an IFR approach procedure to an airport under 14 CFR § 91.1039(a) is a weather reporting facility operated by the U.S. National Weather Service, a source approved by the U.S. National Weather Service, or a source approved by the Administrator."
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 91.331 Space support vehicle flights: Operating limitations.",
+    "query": "14 CFR § 91.331 Space support vehicle flights: Operating limitations.",
+    "stem": "A person may operate an aircraft to conduct a space support vehicle flight. What is a permissible reason for conducting this flight as defined in 14 CFR § 91.331?",
+    "choices": [
+      "A.  For personal recreation",
+      "B.  To simulate space flight conditions",
+      "C.  To carry passengers for compensation or hire"
+    ],
+    "ans": 1,
+    "prs": "Pattern: 14 CFR § 91.331 provides specific operating limitations for space support vehicle flights.  <br>Rule:  The excerpt states permissible reasons for conducting space support vehicle flights.<br>Solve:  The correct answer is B. 14 CFR § 91.331 permits a space support vehicle flight for research and development tasks that require the unique capabilities of the aircraft.  "
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 91.319 Aircraft having experimental certificates: Operating limitations.",
+    "query": "14 CFR § 91.319 Aircraft having experimental certificates: Operating limitations.",
+    "stem": "This excerpt outlines operating restrictions for aircraft with experimental airworthiness certificates. Which of the following activities is NOT allowed for such an aircraft based on the provided regulations?",
+    "choices": [
+      "A.  Operating the aircraft for private use only.",
+      "B.  Operating the aircraft in a commercially operated airliner.",
+      "C.  Operating the aircraft to transport passengers or cargo for compensation or hire, including using it for flight instruction purposes."
+    ],
+    "ans": 0,
+    "prs": "Pattern: ... Identify the prohibited activity based on the provided excerpt. "
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 91.155 Basic VFR weather minimums.",
+    "query": "14 CFR § 91.155 Basic VFR weather minimums.",
+    "stem": "According to the provided excerpt, what is the minimum flight visibility requirement for Class C airspace?",
+    "choices": [
+      "A. 1 statute mile",
+      "B. 3 statute miles",
+      "C. 5 statute miles"
+    ],
+    "ans": 1,
+    "prs": "Pattern: Identify the relevant section of the excerpt that provides minimum visibility requirements. \nRule: The excerpt clearly states the minimum visibility requirements for various airspace classes. \nSolve:  Class C airspace requires a minimum visibility of 3 statute miles clear of clouds."
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 61.325 How do I obtain privileges to operate an aircraft at an airport within, or in airspace within, Class B, C, and D airspace, or in other airspace with an airport having an operational control tower?",
+    "query": "14 CFR § 61.325 How do I obtain privileges to operate an aircraft at an airport within, or in airspace within, Class B, C, and D airspace, or in other airspace with an airport having an operational control tower?",
+    "stem": "According to 14 CFR § 61.325, what is the specific training a student must receive to obtain privileges for an aircraft to operate in Class B, C, or D airspace at an airport with an operational control tower?",
+    "choices": [
+      "A. Radio operation, navigation, and aircraft systems.",
+      "B. Operations in Class B, C, and D airspace and air traffic control clearances.",
+      "C. Knowledge of the Federal Aviation Regulations (FARs) and operational control tower procedures."
+    ],
+    "ans": 1,
+    "prs": "Pattern: ...Identify the specific knowledge areas from the excerpt that must be covered by the training.",
+    "Rule": "Refer to the excerpt and extract the specific knowledge areas from the training requirements.",
+    "Solve": "The student needs training in the following areas: (a) radio operation, communication, navigation system/facilities, and radar services. (b) Operations at airports with an operating control tower to include three takeoffs and landings to a full stop, with each landing involving a flight in the traffic pattern. (c) Applicable flight rules of part 91 of this chapter for operations in Class B, C, and D airspace and air traffic control clearances."
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 91.1037 Large transport category airplanes: Turbine engine powered; Limitations; Destination and alternate airports.",
+    "query": "14 CFR § 91.1037 Large transport category airplanes: Turbine engine powered; Limitations; Destination and alternate airports.",
+    "stem": "A program manager is considering a turbine engine powered large transport category airplane for a program flight. The airplane is capable of landing at the intended destination airport. What is the maximum weight, considering normal fuel and oil consumption, that the airplane can have at the time of takeoff to allow for a safe landing at the destination airport?",
+    "choices": [
+      "A. The weight limit is determined by the Airplane Flight Manual for the destination airport and its ambient temperature.",
+      "B. The weight limit is determined by the program manager and the ambient temperature at the destination airport.",
+      "C. The weight limit is determined by the landing distance in the Airplane Flight Manual for the elevation of the destination airport and the wind conditions expected there at the time of landing, allowing for normal consumption of fuel and oil in flight."
+    ],
+    "ans": 2,
+    "prs": "Pattern: ...",
+    "Rule: ...": "Solve: ..."
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 61.327 Are there specific endorsement requirements to operate an aircraft based on VH?",
+    "query": "14 CFR § 61.327 Are there specific endorsement requirements to operate an aircraft based on VH?",
+    "stem": "If you hold a sport pilot certificate and intend to operate an aircraft with a VH greater than 87 knots CAS, you must... ",
+    "choices": [
+      "A.  Receive and log ground and flight training from an authorized instructor in an aircraft with a VH greater than 87 knots CAS. ",
+      "B. Receive and log ground and flight training from an authorized instructor in an aircraft with a VH less than or equal to 87 knots CAS. ",
+      "C.  Log flight time as pilot in command of aircraft for the specific VH category. "
+    ],
+    "ans": 1,
+    "prs": "Pattern: ...  Rule: ...  Solve: ..."
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 61.57 Recent flight experience: Pilot in command.",
+    "query": "14 CFR § 61.57 Recent flight experience: Pilot in command.",
+    "stem": "A pilot in command of an aircraft carrying persons or an aircraft certificated for more than one pilot flight crewmember must have completed at least:",
+    "choices": [
+      "A. 1 takeoff and landing",
+      "B. 3 takeoffs and landings",
+      "C. 5 takeoffs and landings"
+    ],
+    "ans": 1,
+    "prs": "Pattern: ... \nRule: ... \nSolve: ... "
+  },
+  {
+    "role": "UAG",
+    "cite": "14 CFR § 107.155 Means of compliance.",
+    "query": "14 CFR § 107.155 Means of compliance.",
+    "stem": "According to 14 CFR § 107.155, what information must an applicant submit to the FAA when requesting FAA acceptance of a means of compliance? ",
+    "choices": [
+      "A. Procedures and a compliance explanation",
+      "B. A detailed description of the aircraft and its operation",
+      "C. Any existing regulations and safety standards"
+    ],
+    "ans": 1,
+    "prs": "Pattern: ... 14 CFR § 107.155,  What is the required information for FAA acceptance of a means of compliance?  \nRule:  Refer to the excerpt for specific information on the required information. \nSolve: (a) Detailed procedures and a compliance explanation must be provided by the applicant. "
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 61.39 Prerequisites for practical tests.",
+    "query": "14 CFR § 61.39 Prerequisites for practical tests.",
+    "stem": "An applicant must complete a knowledge test before taking a practical test. What is the minimum timeframe for taking a knowledge test?",
+    "choices": [
+      "A. 24 calendar months before the practical test date",
+      "B. 60 calendar months before the practical test date",
+      "C. The timeframe is dependent on the specific aircraft and certificate type"
+    ],
+    "ans": 1,
+    "prs": "Pattern: ...Read the excerpt and identify the timeframe... Rule: ...Timeframe for knowledge test... Solve: ...24 calendar months before the practical test date"
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 61.23 Medical certificates: Requirement and duration.",
+    "query": "14 CFR § 61.23 Medical certificates: Requirement and duration.",
+    "stem": "A person exercising the privileges of a required pilot flightcrew member in an operation conducted under part 121 of this chapter if the pilot has reached his or her 60th birthday must hold at least a:",
+    "choices": [
+      "A. first-class medical certificate",
+      "B. second-class medical certificate",
+      "C. third-class medical certificate"
+    ],
+    "ans": 1,
+    "prs": "Pattern: This excerpt describes the minimum medical certificate requirements for different pilot roles and operations. \nRule: Identify the correct minimum medical certificate required for specific pilot roles based on the provided excerpt.\nSolve: The correct answer is C. third-class medical certificate."
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 91.313 Restricted category civil aircraft: Operating limitations.",
+    "query": "14 CFR § 91.313 Restricted category civil aircraft: Operating limitations.",
+    "stem": "According to 14 CFR § 91.313, what type of operations are considered necessary to accomplish the work activity directly associated with a special purpose operation?",
+    "choices": [
+      "A. Flights conducted for flight crewmember training.",
+      "B. Flights conducted to satisfy proficiency check and recent flight experience requirements.",
+      "C. Flights conducted to relocate the aircraft for delivery, repositioning, maintenance, or exhibition."
+    ],
+    "ans": 1,
+    "prs": "Pattern: Extract the relevant information from the provided text regarding the necessary operations for special purpose operations, such as those related to flight crewmember training, proficiency checks, and relocation."
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 91.309 Towing: Gliders and unpowered ultralight vehicles.",
+    "query": "14 CFR § 91.309 Towing: Gliders and unpowered ultralight vehicles.",
+    "stem": "Based on the excerpt, what is the minimum breaking strength required for the towline used when towing a glider or unpowered ultralight vehicle according to 14 CFR § 91.309?",
+    "choices": [
+      "A. No minimum strength is specified.",
+      "B. At least 80% of the towing aircraft's maximum certificated operating weight.",
+      "C. Not less than 80% of the towing aircraft's maximum certificated operating weight, but no more than twice the operating weight of the towed vehicle."
+    ],
+    "ans": 1,
+    "prs": "Pattern: ...",
+    "Rule": "Read the excerpt and answer the question based on the provided information.",
+    "Solve": "A specific breaking strength for the towline is mentioned in the excerpt. The minimum breaking strength for the towline must be 80% of the maximum certificated operating weight of the glider or unpowered ultralight vehicle, and not more than twice this weight. "
+  },
+  {
+    "role": "UAG",
+    "cite": "14 CFR § 107.29 Operation at night.",
+    "query": "14 CFR § 107.29 Operation at night.",
+    "stem": "According to 14 CFR § 107.29, what is the minimum flash rate requirement for anti-collision lighting for a small unmanned aircraft system operating at night or during civil twilight?",
+    "choices": [
+      "A.  0.5 flashes per second",
+      "B. 1 flash per second",
+      "C. 3 flashes per second"
+    ],
+    "ans": 1,
+    "prs": "Pattern: Identify the minimum flash rate requirement for anti-collision lighting from 14 CFR § 107.29. Rule: The minimum flash rate requirement is 3 flashes per second. Solve: The minimum flash rate requirement for anti-collision lighting is 3 flashes per second. "
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 61.321 How do I obtain privileges to operate an additional category or class of aircraft?",
+    "query": "14 CFR § 61.321 How do I obtain privileges to operate an additional category or class of aircraft?",
+    "stem": "How can an individual obtain additional privileges to operate aircraft beyond their current license?",
+    "choices": [
+      "A.  Apply for a new license and meet the requirements for the additional category.",
+      "B.  Complete a proficiency check with an instructor other than the one who initially trained you.",
+      "C.  Receive a logbook endorsement from an authorized instructor after demonstrating knowledge and proficiency in the additional aircraft's operation."
+    ],
+    "ans": 1,
+    "prs": "Pattern: The excerpt outlines a specific process for obtaining additional privileges.  \nRule: The process involves an endorsed logbook, a proficiency check, and an application submission. \nSolve: The correct answer is B."
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 91.323 Increased maximum certificated weights for certain airplanes operated in Alaska.",
+    "query": "14 CFR § 91.323 Increased maximum certificated weights for certain airplanes operated in Alaska.",
+    "stem": "An airplane type certificated under Aeronautics Bulletin No. 7-A of the U.S. Department of Commerce dated January 1, 1931, as amended, or under the normal category of part 4a of the former Civil Air Regulations (14 CFR part 4a, 1964 ed.) can be given an increased maximum certificated weight under this section. What is the maximum allowable weight based on the excerpt?",
+    "choices": [
+      "A. 12,500 pounds",
+      "B. 115 percent of the maximum weight listed in the FAA aircraft specifications",
+      "C. The weight at which the airplane meets the climb performance requirements under which it was type certificated"
+    ],
+    "ans": 1,
+    "prs": "Pattern: ...",
+    "Rule: ... ,  Solve: ... ": [
+      "Rule: The excerpt allows for a  maximum weight increase based on certain conditions. To find the answer, follow the provided conditions and rules: 1.  It only applies to airplanes certified under 14 CFR part 4a of the former Civil Air Regulations. 2.  The maximum weight increase is determined by the conditions of the excerpt. 3. The weight must be based on a pre-determined standard. 4. 12,500 pounds is the maximum allowable weight for a certain type of airplane. 5. 115 percent of the maximum weight listed in the FAA aircraft specifications is a possible value. 6.  The airplane's climb performance requirements under which it was type certificated is a way to determine the weight. 7.  The weight at which the airplane meets the positive maneuvering load factor n is the result of the maximum allowable weight. 8.  Finally, the weight at which the airplane meets the climb performance requirements under which it was type certificated. 9.  Based on the excerpt, the maximum allowable weight is 12,500 pounds. "
+    ]
+  },
+  {
+    "role": "UAG",
+    "cite": "14 CFR § 107.31 Visual line of sight aircraft operation.",
+    "query": "14 CFR § 107.31 Visual line of sight aircraft operation.",
+    "stem": "According to 14 CFR § 107.31, what must the remote pilot in command and the person manipulating the flight controls of the small unmanned aircraft system be able to see throughout the entire flight to ensure safe operation?",
+    "choices": [
+      "A.  Know the unmanned aircraft's location and avoid potential hazards.",
+      "B.  Determine the unmanned aircraft's attitude, altitude, and direction of flight.",
+      "C.  Observe the airspace for other air traffic or hazards."
+    ],
+    "ans": 2,
+    "prs": "Pattern: Identify the relevant information in the provided text, such as specific requirements and desired capabilities for air traffic operation. <br/> Rule:  The answer lies in the requirements section of the excerpt. <br/> Solve: The remote pilot and the person controlling the aircraft must have VLOS.  "
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 91.326 Exception to operating certain aircraft for the purposes of flight training, flightcrew member checking, or flightcrew member testing.",
+    "query": "14 CFR § 91.326 Exception to operating certain aircraft for the purposes of flight training, flightcrew member checking, or flightcrew member testing.",
+    "stem": "According to 14 CFR § 91.326, what is the necessary step to operate a limited category or experimental aircraft without deviation authority?",
+    "choices": [
+      "A. Complete a request for deviation authority 60 days before the intended operation.",
+      "B. Obtain a letter of deviation authority from the Administrator.",
+      "C. Adhere to all the provisions of the Federal Aviation Regulations."
+    ],
+    "ans": 1,
+    "prs": "Pattern: ...\nRule: ...\nSolve: ... "
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 61.3 Requirement for certificates, ratings, privileges, and authorizations.",
+    "query": "14 CFR § 61.3 Requirement for certificates, ratings, privileges, and authorizations.",
+    "stem": "What is the minimum documentation required for a pilot to operate a civil aircraft of the United States?",
+    "choices": [
+      "A. A pilot certificate issued under 14 CFR Part 61.",
+      "B. A special purpose pilot authorization issued under 14 CFR § 61.77.",
+      "C. A temporary certificate issued under 14 CFR § 61.17."
+    ],
+    "ans": 1,
+    "prs": "Pattern: ... <br> Rule:  Read the excerpt and answer the query based on the given information.<br> Solve: The answer is based on the requirements outlined in 14 CFR § 61.3. "
+  },
+  {
+    "role": "PAR",
+    "cite": "14 CFR § 91.321 Carriage of candidates in elections.",
+    "query": "14 CFR § 91.321 Carriage of candidates in elections.",
+    "stem": "What is the legal requirement regarding payment for carrying a candidate, agent, or person traveling on behalf of a candidate?",
+    "choices": [
+      "A. Payment must be made according to rules in Part 121, 125 or 135.",
+      "B. Payment is allowed under Part 91, subject to compliance with Part 91 rules and applicable state or local law.",
+      "C. Payment is not permitted unless the operation is a commercial air carrier."
+    ],
+    "ans": 1,
+    "prs": "Pattern: ...\nRule: ...\nSolve: ..."
+  }
+]
