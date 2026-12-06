@@ -3,14 +3,14 @@ let corpus = [], activeRole = 'ALL', activeType = 'ALL', topMatches = [], idf = 
 const $ = id => document.getElementById(id);
 const tok = s => s.toLowerCase().replace(/[^a-z0-9.]+/g, ' ').split(/\s+/).filter(w => w.length > 1);
 
-$('nightToggle').onclick = () => document.body.classList.toggle('cockpit-night');
+$('nightToggle').onclick = () => const n = document.body.classList.toggle('cockpit-night'); $('nightToggle').setAttribute('aria-pressed', String(n));
 document.querySelectorAll('.role-btn').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.role-btn').forEach(x => x.classList.remove('active'));
-  b.classList.add('active'); activeRole = b.dataset.role; runSearch();
+  document.querySelectorAll('.role-btn').forEach(x => x.classList.remove('active'); x.setAttribute('aria-pressed','false'));
+  b.classList.add('active'); b.setAttribute('aria-pressed','true'); activeRole = b.dataset.role; runSearch();
 });
 document.querySelectorAll('.type-btn').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.type-btn').forEach(x => x.classList.remove('active'));
-  b.classList.add('active'); activeType = b.dataset.type; runSearch();
+  document.querySelectorAll('.type-btn').forEach(x => x.classList.remove('active'); x.setAttribute('aria-pressed','false'));
+  b.classList.add('active'); b.setAttribute('aria-pressed','true'); activeType = b.dataset.type; runSearch();
 });
 $('searchInput').oninput = runSearch;
 
