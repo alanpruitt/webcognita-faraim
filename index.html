@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webcognita FAR/AIM + sUAS Regulatory Engine</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <style>
+    :root { --bg:#0b1220; --surface:#131d31; --text:#f8fafc; --muted:#cbd5e1; --accent:#38bdf8; --border:#334155; --badge:#1e293b; }
+    body.cockpit-night { --bg:#050000; --surface:#140202; --text:#ff4d4d; --muted:#cc3333; --accent:#ff6666; --border:#4d0000; --badge:#260303; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    header, footer { padding:1rem 1.25rem; border-bottom:1px solid var(--border); }
+    footer { border-bottom:none; border-top:1px solid var(--border); text-align:center; font-size:0.8rem; color:var(--muted); }
+    main { max-width:1080px; margin:0 auto; padding:1.25rem; display:grid; gap:1rem; }
+    .row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; justify-content:space-between; }
+    .controls { display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1rem; }
+    button, input, textarea, select { font:inherit; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); padding:0.45rem 0.75rem; }
+    button { cursor:pointer; font-weight:600; }
+    button.active { background:var(--accent); color:#050a14; border-color:var(--accent); }
+    .badge { background:var(--badge); border:1px solid var(--border); padding:0.15rem 0.5rem; border-radius:999px; font-size:0.78rem; }
+    pre { white-space:pre-wrap; font-family:inherit; margin:0.5rem 0 0; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <header class="row">
+    <div>
+      <strong>Webcognita FAR/AIM + sUAS Intelligent Delivery Engine</strong><br/>
+      <small style="color:var(--muted);">iiRDS Multi-Faceted Regulatory SSoT | BM25 Hybrid Edge Build</small>
+    </div>
+    <button id="nightToggle" type="button">Night Cockpit Mode</button>
+  </header>
+  <main>
+    <section class="card">
+      <div class="controls" style="margin-bottom:0.55rem;">
+        <strong>iiRDS Role:</strong>
+        <button class="role-btn active" data-role="ALL">All</button>
+        <button class="role-btn" data-role="PAR">Private (PAR)</button>
+        <button class="role-btn" data-role="IRA">Instrument (IRA)</button>
+        <button class="role-btn" data-role="CAX">Commercial (CAX)</button>
+        <button class="role-btn" data-role="UAG">Drone / Part 107 (UAG)</button>
+        <button class="role-btn" data-role="CTO">Bonus: CTO</button>
+      </div>
+      <div class="controls" style="margin-bottom:0.65rem;">
+        <strong>iiRDS Info Type:</strong>
+        <button class="type-btn active" data-type="ALL">All Types</button>
+        <button class="type-btn" data-type="RegulatoryMandate">14/49 CFR Mandate</button>
+        <button class="type-btn" data-type="AdvisoryProcedure">FAA AIM Guidance</button>
+        <button class="type-btn" data-type="ATCQualificationGuide">CTO Study Guide</button>
+      </div>
+      <input id="searchInput" type="search" style="width:100%;" placeholder="BM25 Search: 91.155, 107.29, special VFR, anti-collision light, Class Bravo..." />
+      <div id="statusBar" style="margin-top:0.45rem; font-size:0.82rem; color:var(--muted);">Loading local SSoT...</div>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 0.5rem; font-size:1rem;">Clinical Framing Protocol (Pattern / Rule / Solve — Local Gemma)</h2>
+      <textarea id="examStem" rows="3" style="width:100%;" placeholder="Paste an FAA exam stem to audit against top BM25-ranked CFR/AIM rules..."></textarea>
+      <div class="controls" style="margin-top:0.5rem;">
+        <button id="auditBtn" type="button">Audit Stem</button>
+        <select id="modelSelect" aria-label="Local Ollama Model">
+          <option value="gemma4:e4b-it-qat">gemma4:e4b-it-qat (Deep Audit)</option>
+          <option value="gemma2:2b">gemma2:2b (Fast Flight Mode)</option>
+        </select>
+      </div>
+      <pre id="auditOutput"></pre>
+    </section>
+    <section id="results"></section>
+  </main>
+  <footer>
+    <strong>&copy; 2026 Webcognita LLC. All Rights Reserved.</strong><br/>
+    Engineered by Alan Pruitt — Former U.S. Marine Corps FAA-Certificated Air Traffic Controller &amp; Founder, Webcognita LLC.
+  </footer>
+    <script src="./app.js"></script>
+  <script src="./quiz.js"></script>
+</body>
+</html>
