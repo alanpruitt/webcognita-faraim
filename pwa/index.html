@@ -3,85 +3,162 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Webcognita FAR/AIM + sUAS Regulatory Engine</title>
+  <meta name="color-scheme" content="dark" />
+  <title>FAR/AIM + sUAS + CTO iiRDS 1.3 Regulatory Engine | Webcognita LLC</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <style>
-    :root { --bg:#0b1220; --surface:#131d31; --text:#f8fafc; --muted:#e2e8f0; --accent:#38bdf8; --border:#64748b; --badge:#1e293b; }
-    body.cockpit-night { --bg:#050000; --surface:#140202; --text:#ff8080; --muted:#ff6666; --accent:#ff9999; --border:#991b1b; --badge:#260303; }
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #131d31;
+      --ctrl-bg: #1e293b;
+      --badge: #0f172a;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #7dd3fc;
+      --accent-ink: #020617;
+      --border: #64748b;
+      --ctrl-bdr: #94a3b8;
+    }
+    /* Red-Spectrum Night Cockpit Mode (>= 10.32:1 text contrast + >= 5.42:1 border contrast) */
+    body.cockpit-night {
+      --bg: #050000;
+      --surface: #120101;
+      --ctrl-bg: #120101;
+      --badge: #120101;
+      --text: #ffb3b3;
+      --muted: #ff9e9e;
+      --accent: #ffc2c2;
+      --accent-ink: #120101;
+      --border: #ef4444;
+      --ctrl-bdr: #ef4444;
+    }
     * { box-sizing: border-box; }
-    body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
-    .skip-link { position:absolute; left:-9999px; top:0.5rem; background:var(--accent); color:#050a14; padding:0.6rem 1rem; font-weight:700; border-radius:6px; z-index:999; }
-    .skip-link:focus { left:0.5rem; }
-    header, footer { padding:1rem 1.25rem; border-bottom:1px solid var(--border); }
-    footer { border-bottom:none; border-top:1px solid var(--border); text-align:center; font-size:0.85rem; color:var(--muted); }
-    main { max-width:1080px; margin:0 auto; padding:1.25rem; display:grid; gap:1rem; }
-    .row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; justify-content:space-between; }
-    .controls { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1rem; }
-    button, input, textarea, select { font:inherit; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); padding:0.55rem 0.85rem; min-height:44px; min-width:44px; }
-    button { cursor:pointer; font-weight:600; }
-    button.active { background:var(--accent); color:#050a14; border-color:var(--accent); }
-    :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
-    .badge { background:var(--badge); border:1px solid var(--border); padding:0.2rem 0.55rem; border-radius:999px; font-size:0.8rem; }
-    pre { white-space:pre-wrap; font-family:inherit; margin:0.5rem 0 0; }
-    a { color:var(--accent); }
-</style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .skip-link:focus-visible, .skip-link:active {
+      position: fixed;
+      left: 0.5rem;
+      top: 0.5rem;
+      display: inline-block;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 0.6rem 1rem;
+      font-weight: 700;
+      border-radius: 6px;
+      z-index: 999;
+      outline: 3px solid var(--text);
+      outline-offset: 2px;
+    }
+    header, footer { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); background: var(--bg); color: var(--text); }
+    footer { border-bottom: none; border-top: 1px solid var(--border); text-align: center; font-size: 0.85rem; color: var(--muted); }
+    main { max-width: 1080px; margin: 0 auto; padding: 1.25rem; display: grid; gap: 1rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .card { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+    button, input, textarea, select {
+      font: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--ctrl-bdr);
+      background: var(--ctrl-bg);
+      color: var(--text);
+      padding: 0.55rem 0.85rem;
+      min-block-size: 44px;
+      min-inline-size: 44px;
+    }
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+    button { cursor: pointer; font-weight: 600; }
+    button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    button.req-chip { min-block-size: 36px; padding: 0.25rem 0.65rem; font-size: 0.82rem; }
+    :where(a:any-link, button, input, textarea, select):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .field-label { display: block; font-size: 0.86rem; font-weight: 600; color: var(--text); margin-bottom: 0.3rem; }
+    .badge {
+      background: var(--badge);
+      color: var(--accent);
+      border: 1px solid var(--ctrl-bdr);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    pre { white-space: pre-wrap; font-family: inherit; margin: 0.5rem 0 0; }
+    a { color: var(--accent); text-decoration: underline; }
+    @media (forced-colors: active) {
+      .card, button, input, textarea, select, .badge { border: 1px solid CanvasText; }
+      button.active { outline: 2px solid Highlight; outline-offset: -2px; }
+    }
+  </style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#page-title" class="skip-link visually-hidden">Skip to main content</a>
   <header class="row">
     <div>
-      <strong>Webcognita FAR/AIM + sUAS Intelligent Delivery Engine</strong><br/>
-      <small style="color:var(--muted);">iiRDS Multi-Faceted Regulatory SSoT | BM25 Hybrid Edge Build</small>
+      <h1 id="page-title" tabindex="-1" style="margin:0; font-size:1.2rem;">Webcognita FAR/AIM + sUAS Intelligent Delivery Engine</h1>
+      <small style="color:var(--muted);">iiRDS 1.3 Normative DAG + Bilingual EN/es-MX SKOS SSoT | BM25 Hybrid Edge Build</small>
     </div>
     <button id="nightToggle" type="button" aria-pressed="false">Night Cockpit Mode</button>
   </header>
-  <main id="main-content" tabindex="-1">
-    <section class="card">
-      <div class="controls" style="margin-bottom:0.55rem;">
+  <main id="main-content">
+    <section class="card" aria-labelledby="search-section-heading">
+      <h2 id="search-section-heading" style="margin:0 0 0.55rem; font-size:1rem;">iiRDS 1.3 Multi-Faceted Regulatory Graph Search</h2>
+      <div class="controls" role="group" aria-label="iiRDS Certificate Role Filter" style="margin-bottom:0.55rem;">
         <strong>iiRDS Role:</strong>
-        <button class="role-btn active" data-role="ALL" aria-pressed="true">All</button>
-        <button class="role-btn" aria-pressed="false" data-role="PAR">Private (PAR)</button>
-        <button class="role-btn" aria-pressed="false" data-role="IRA">Instrument (IRA)</button>
-        <button class="role-btn" aria-pressed="false" data-role="CAX">Commercial (CAX)</button>
-        <button class="role-btn" aria-pressed="false" data-role="UAG">Drone / Part 107 (UAG)</button>
-        <button class="role-btn" aria-pressed="false" data-role="CTO">Bonus: CTO</button>
+        <button type="button" class="role-btn active" data-role="ALL" aria-pressed="true">All</button>
+        <button type="button" class="role-btn" aria-pressed="false" data-role="PAR">Private (PAR)</button>
+        <button type="button" class="role-btn" aria-pressed="false" data-role="IRA">Instrument (IRA)</button>
+        <button type="button" class="role-btn" aria-pressed="false" data-role="CAX">Commercial (CAX)</button>
+        <button type="button" class="role-btn" aria-pressed="false" data-role="UAG">Drone / Part 107 (UAG)</button>
+        <button type="button" class="role-btn" aria-pressed="false" data-role="CTO">Bonus: CTO</button>
       </div>
-      <div class="controls" style="margin-bottom:0.65rem;">
-        <strong>iiRDS Info Type:</strong>
-        <button class="type-btn active" data-type="ALL" aria-pressed="true">All Types</button>
-        <button class="type-btn" aria-pressed="false" data-type="RegulatoryMandate">14/49 CFR Mandate</button>
-        <button class="type-btn" aria-pressed="false" data-type="AdvisoryProcedure">FAA AIM Guidance</button>
-        <button class="type-btn" aria-pressed="false" data-type="ATCQualificationGuide">CTO Study Guide</button>
+      <div class="controls" role="group" aria-label="iiRDS Topic Type Filter" style="margin-bottom:0.65rem;">
+        <strong>iiRDS Topic Type:</strong>
+        <button type="button" class="type-btn active" data-type="ALL" aria-pressed="true">All Types</button>
+        <button type="button" class="type-btn" aria-pressed="false" data-type="iirds:Concept">iirds:Concept (Pattern)</button>
+        <button type="button" class="type-btn" aria-pressed="false" data-type="iirds:Reference">iirds:Reference (Rule)</button>
+        <button type="button" class="type-btn" aria-pressed="false" data-type="iirds:Task">iirds:Task (Solve)</button>
+        <button type="button" class="type-btn" aria-pressed="false" data-type="RegulatoryMandate">14/49 CFR Mandate</button>
+        <button type="button" class="type-btn" aria-pressed="false" data-type="ATCQualificationGuide">CTO Study Guide</button>
       </div>
-      <input id="searchInput" type="search" aria-label="Search CFR, AIM, and CTO regulations" aria-label="Search CFR, AIM, and CTO regulations" style="width:100%;" placeholder="BM25 Search: 91.155, 107.29, special VFR, anti-collision light, Class Bravo..." />
-      <div id="statusBar" role="status" aria-live="polite" role="status" aria-live="polite" style="margin-top:0.45rem; font-size:0.82rem; color:var(--muted);">Loading local SSoT...</div>
+      <label for="searchInput" class="field-label">Search 14/49 CFR, FAA AIM, CTO Rules, or Spanish SKOS Terms</label>
+      <input id="searchInput" type="search" style="width:100%;" placeholder="BM25 + SKOS Search: 91.155, 107.29, special VFR, espacio aéreo, drones Parte 107, torre de control..." />
+      <div id="statusBar" role="status" aria-live="polite" style="margin-top:0.45rem; font-size:0.82rem; color:var(--muted);">Ready</div>
     </section>
-    <section class="card">
-      <h2 style="margin:0 0 0.5rem; font-size:1rem;">Clinical Framing Protocol (Pattern / Rule / Solve — Local Gemma)</h2>
-      <textarea id="examStem" rows="3" aria-label="FAA Knowledge Exam question stem" aria-label="FAA Knowledge Exam question stem" style="width:100%;" placeholder="Paste an FAA exam stem to audit against top BM25-ranked CFR/AIM rules..."></textarea>
+    <section class="card" aria-labelledby="auditor-heading">
+      <h2 id="auditor-heading" style="margin:0 0 0.5rem; font-size:1rem;">Clinical Framing Protocol (Pattern / Rule / Solve DAG — Local Gemma)</h2>
+      <label for="examStem" class="field-label">FAA Knowledge Exam Question Stem</label>
+      <textarea id="examStem" rows="3" style="width:100%;" placeholder="Paste an FAA exam stem to audit against top BM25-ranked CFR/AIM rules and DAG prerequisites..."></textarea>
       <div class="controls" style="margin-top:0.5rem;">
         <button id="auditBtn" type="button">Audit Stem</button>
-        <select id="modelSelect" aria-label="Local Ollama Model">
+        <label for="modelSelect" class="field-label" style="margin:0 0 0 0.35rem;">Local Ollama Model:</label>
+        <select id="modelSelect">
           <option value="gemma4:e4b-it-qat">gemma4:e4b-it-qat (Deep Audit)</option>
           <option value="gemma2:2b">gemma2:2b (Fast Flight Mode)</option>
         </select>
       </div>
-      <pre id="auditOutput" role="status" aria-live="polite" role="status" aria-live="polite"></pre>
+      <pre id="auditOutput" role="status" aria-live="polite"></pre>
     </section>
-    <section id="results" aria-live="polite" aria-live="polite"></section>
+    <section id="results" aria-live="polite"></section>
   </main>
   <footer>
     <div style="margin-bottom:0.6rem;">
       <strong>&copy; 2026 Webcognita LLC. All Rights Reserved.</strong><br/>
-      Engineered by Alan Pruitt — Former U.S. Marine Corps FAA-Certificated Air Traffic Controller &amp; Founder, Webcognita LLC.<br/>
+      Engineered by Alan Pruitt, B.S. — Former U.S. Marine Corps FAA-Certificated Air Traffic Controller &amp; Founder, Webcognita LLC.<br/>
       Verify FAA Control Tower Operator Credential via <a href="https://amsrvs.registry.faa.gov/airmeninquiry/" target="_blank" rel="noopener">FAA Airmen Inquiry</a> (Search: Last Name <strong>Pruitt</strong>, First Name <strong>Alan</strong>).
     </div>
     <div class="controls" style="justify-content:center;" role="group" aria-label="Accessibility and Standards Compliance">
-      <span class="badge">WCAG 2.2 Level AA Compliant</span>
+      <span class="badge">WCAG 2.2 Level AA (&ge; 10.0:1 Guard)</span>
       <span class="badge">Section 508 Conformant</span>
-      <span class="badge">iiRDS v1.3 Architecture</span>
+      <span class="badge">iiRDS v1.3 Normative DAG</span>
     </div>
   </footer>
   <script src="./app.js"></script>
