@@ -14,7 +14,8 @@
   bar.className = 'controls';
   bar.style.marginBottom = '0.6rem';
   bar.innerHTML = `
-    <select id="drillRoleFilter" aria-label="Filter Drill Questions by FAA Exam Category">
+    <label for="drillRoleFilter" class="field-label" style="margin:0;">Exam Category:</label>
+    <select id="drillRoleFilter">
       ${Object.entries(EXAM_SPECS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('')}
     </select>
     <button id="startTimedExamBtn" type="button">Start Timed Exam</button>
