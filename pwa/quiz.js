@@ -8,8 +8,7 @@ const DRILL_BANK = [
   const main = document.querySelector('main');
   const sec = document.createElement('section');
   sec.className = 'card';
-  sec.setAttribute('aria-labelledby', 'drillHeading');
-  sec.innerHTML = `<div class="row" style="margin-bottom:0.5rem;"><h2 id="drillHeading" style="margin:0; font-size:1rem;">Airman Knowledge Drill Mode (All Domains)</h2><span id="drillScore" class="badge">Score: 0 / 0</span></div><div id="drillMeta" class="controls" style="margin-bottom:0.5rem;"></div><p id="drillStem" style="font-weight:600; margin:0.4rem 0 0.75rem;"></p><div id="drillChoices" style="display:grid; gap:0.45rem;"></div><div class="controls" style="margin-top:0.75rem;"><button id="drillLoadRule" type="button">Load SSoT Rule in BM25 Search</button><button id="drillNext" type="button">Next Question &rarr;</button></div><pre id="drillFeedback" role="status" aria-live="polite" style="margin-top:0.65rem;"></pre>`;
+  sec.innerHTML = `<div class="row" style="margin-bottom:0.5rem;"><h2 id="drillHeading" style="margin:0; font-size:1rem;">Airman Knowledge Drill Mode (All Domains)</h2><span id="drillScore" class="badge">Score: 0 / 0</span></div><div id="drillMeta" class="controls" style="margin-bottom:0.5rem;"></div><p id="drillStem" style="font-weight:600; margin:0.4rem 0 0.75rem;"></p><div id="drillChoices" style="display:grid; gap:0.45rem;"></div><div class="controls" style="margin-top:0.75rem;"><button id="drillLoadRule" type="button">Load SSoT Rule in BM25 Search</button><button id="drillNext" type="button">Next Question &rarr;</button></div><pre id="drillFeedback" style="margin-top:0.65rem;"></pre>`;
   main.insertBefore(sec, document.getElementById('results'));
 
   function getPool() {
@@ -27,16 +26,13 @@ const DRILL_BANK = [
     $('drillMeta').innerHTML = `<span class="badge">Domain: ${q.role}</span><span class="badge">SSoT: ${q.cite}</span><span class="badge">Q ${(idx % pool.length) + 1} of ${pool.length}</span>`;
     $('drillStem').textContent = q.stem;
     $('drillFeedback').textContent = '';
-    $('drillChoices').innerHTML = q.choices.map((c, i) => `<button type="button" class="choice-btn" data-i="${i}" aria-pressed="false" style="text-align:left;">${c}</button>`).join('');
+    $('drillChoices').innerHTML = q.choices.map((c, i) => `<button type="button" class="choice-btn" data-i="${i}" style="text-align:left;">${c}</button>`).join('');
     document.querySelectorAll('.choice-btn').forEach(btn => btn.onclick = () => {
       if (answered) return;
       answered = true;
       const ok = Number(btn.dataset.i) === q.ans;
       if (ok) score++;
-      btn.setAttribute('aria-pressed', 'true');
-      btn.style.borderWidth = '2px';
-      btn.style.borderColor = ok ? '#4ade80' : '#f87171';
-      btn.textContent = `${ok ? '[CORRECT] ' : '[RECALIBRATE] '}${btn.textContent}`;
+      btn.style.borderColor = ok ? '#22c55e' : '#ef4444';
       $('drillScore').textContent = `Score: ${score} / ${idx + 1} (${pool.length} Qs)`;
       $('drillFeedback').textContent = `${ok ? 'CORRECT' : 'RECALIBRATE'} — ${q.cite}\n\n${q.prs}`;
     });

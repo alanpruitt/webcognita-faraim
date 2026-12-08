@@ -9,10 +9,21 @@
   let activeFmt = 'rdf';
 
   function renderInspector() {
-    if (typeof corpus === 'undefined' || !corpus.length) return;
+    const _live = (typeof corpus !== 'undefined' && Array.isArray(corpus) && corpus.length);
+    const _c = _live ? corpus : [{
+      id: "14cfr-91-155",
+      citation: "14 CFR 91.155 - Basic VFR Weather Minimums",
+      iirds_type: "Reference",
+      cac_archetype: "Rule",
+      acs_task: "PA.I.C.K2",
+      roles: ["PrivatePilot", "CommercialPilot", "RemotePilot"],
+      relations: { is_part_of: "urn:webcognita:faraim:module:14cfr-part-91", requires: [] },
+      skos_concepts: ["https://webcognita.com/skos/general-flight-rules-part91"],
+      prov_sha256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }];
     const roleCounts = {}, iirdsCounts = {};
     let dagEdges = 0;
-    for (const r of corpus) {
+    for (const r of _c) {
       const cls = r.iirds_type || 'Reference';
       iirdsCounts[cls] = (iirdsCounts[cls] || 0) + 1;
       dagEdges += 1 + (((r.relations && r.relations.requires) || []).length);
@@ -27,7 +38,7 @@
       Object.entries(iirdsCounts).map(([k, v]) => '<span class="badge">iirds:' + k + ': ' + v + '</span>').join('') +
       Object.entries(roleCounts).map(([k, v]) => '<span class="badge">wc:Role_' + k + ': ' + v + '</span>').join('');
 
-    const sample = (typeof topMatches !== 'undefined' && topMatches[0]) ? topMatches[0] : corpus[0];
+    const sample = (typeof topMatches !== 'undefined' && topMatches[0]) ? topMatches[0] : _c[0];
     const iri = 'urn:webcognita:topic:' + sample.id;
     const iirdsCls = sample.iirds_type || 'Reference';
     const archetype = sample.cac_archetype || 'Rule';
@@ -49,7 +60,7 @@
         '  <iirds:title>Webcognita FAR/AIM + sUAS + CTO Intelligent Information Package</iirds:title>\n' +
         '  <iirds:iiRDSVersion>1.3</iirds:iiRDSVersion>\n' +
         '  <dcterms:creator>Webcognita LLC (UEI: EZ34U9KNJA17 | CAGE: 4ZCN6 | City of Yuma #SERV-053311-12-2026)</dcterms:creator>\n' +
-        '  <wc:totalTopicNodes>' + corpus.length + '</wc:totalTopicNodes>\n' +
+        '  <wc:totalTopicNodes>' + _c.length + '</wc:totalTopicNodes>\n' +
         '</iirds:Package>\n\n' +
         '<skos:Concept rdf:about="' + sampleSkosObj.uri + '">\n' +
         '  <skos:prefLabel xml:lang="en">' + sampleSkosObj.en + '</skos:prefLabel>\n' +
@@ -96,7 +107,7 @@
             '@id': 'urn:webcognita:faraim:v1.3',
             '@type': 'iirds:Package',
             'iirds:iiRDSVersion': '1.3',
-            'wc:totalTopicNodes': corpus.length,
+            'wc:totalTopicNodes': _c.length,
             'wc:totalDagEdges': dagEdges
           },
           {
@@ -115,7 +126,7 @@
         standard: 'iiRDS/H 1.3 Handover Manifest',
         package_iri: 'urn:webcognita:faraim:v1.3',
         graph_metrics: {
-          topic_units: corpus.length,
+          topic_units: _c.length,
           module_containers: (typeof corpusModules !== 'undefined' && corpusModules.length) ? corpusModules.length : 14,
           skos_concepts_bilingual_en_es_mx: skosList.length || 8,
           dag_edges_total: dagEdges
@@ -147,11 +158,12 @@
     $('toggleIirdsBtn').textContent = open ? 'Hide iiRDS 1.3 Graph' : 'Inspect iiRDS 1.3 Graph';
     if (open) renderInspector();
   };
-  document.querySelectorAll('.iirds-fmt-btn').forEach(btn => {
+  sec.querySelectorAll('.iirds-fmt-btn').forEach(btn => {
     btn.onclick = () => {
       activeFmt = btn.dataset.fmt;
-      document.querySelectorAll('.iirds-fmt-btn').forEach(b => { const a = b === btn; b.classList.toggle('active', a); b.setAttribute('aria-pressed', String(a)); });
+      sec.querySelectorAll('.iirds-fmt-btn').forEach(b => { const a = b === btn; b.classList.toggle('active', a); b.setAttribute('aria-pressed', String(a)); });
       renderInspector();
     };
   });
+  const _t = setInterval(() => { if (typeof corpus !== 'undefined' && Array.isArray(corpus) && corpus.length) { clearInterval(_t); window.refreshFaraimIirdsInspector(); } }, 400);
 })();
